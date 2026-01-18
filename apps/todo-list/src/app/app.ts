@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { TodoItem } from '@nx-ng-kotlin/components';
+import { TodoService } from '@nx-ng-kotlin/services';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterModule, TodoItem],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
-  protected title = 'todo-list';
+  private todoServoce = inject(TodoService);
 }
