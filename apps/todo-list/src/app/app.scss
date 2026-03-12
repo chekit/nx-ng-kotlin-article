@@ -21,6 +21,10 @@ $btnBGColor: #f8f8f8;
     }
   }
 
+  cmp-todo-form {
+    margin-bottom: 20px;
+  }
+
   .add-new-btn {
     padding: 5px 10px;
     margin: 0;
@@ -34,14 +38,19 @@ $btnBGColor: #f8f8f8;
     transition: all .1s ease-in-out;
     cursor: pointer;
 
-    &:hover {
+    &:not([disabled]):hover {
       background-color: color.adjust($color: $btnBGColor, $lightness: -5%);
     }
 
-    &:active {
+    &:not([disabled]):active {
       background-color: color.adjust($color: $btnBGColor, $lightness: -7%);
       box-shadow: inset 1px 1px 5px rgba(0, 0, 0, .34);
       color: #000000;
+    }
+
+    &[disabled] {
+      cursor: default;
+      opacity: .78;
     }
   }
 }

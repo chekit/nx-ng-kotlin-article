@@ -6,4 +6,9 @@
     <cmp-todo-item class="todo-list__item" [data]="todo" [todoId]="$index" />
   }
 </div>
-<button class="add-new-btn" (click)="addNewTodo()">+ Add new</button>
+
+@if (showForm()) {
+  <cmp-todo-form (cancelForm)="onCancelForm()" />
+}
+<cmp-button />
+<button class="add-new-btn" (click)="addNewTodo()" [disabled]="showForm()">+ Add new</button>

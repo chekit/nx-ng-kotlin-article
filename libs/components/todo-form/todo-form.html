@@ -1,0 +1,15 @@
+<form (submit)="onSubmit($event)" class="form">
+  <fieldset class="form__block">
+    <label for="title" class="label">Title</label>
+    <input class="input" type="text" [formField]="form.title" placeholder="Define ToDo Title" id="title" />
+  </fieldset>
+  <fieldset class="form__block">
+    <label for="description" class="label">Descrioption</label>
+    <input class="input" type="text" [formField]="form.description" placeholder="Add description" id="description" />
+  </fieldset>
+  <fieldset class="form__block form__block--manage">
+    <button type="reset">Reset</button>
+    <button (click)="onCancel($event)">Cancel</button>
+    <button type="submit">Save</button>
+  </fieldset>
+</form>

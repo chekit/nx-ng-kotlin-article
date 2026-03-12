@@ -1,0 +1,74 @@
+@use "sass:color";
+
+:host {
+  display: block;
+}
+
+.form {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.form__block {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 0;
+  margin: 0 0 20px;
+  border: 0;
+
+  &:last-child {
+    margin: 0;
+  }
+
+  &--manage {
+    justify-content: flex-end;
+  }
+}
+
+.label {
+  width: 100px;
+  color: #181818;
+  cursor: pointer;
+
+  &:hover {
+    color: black
+  }
+}
+
+.input {
+  padding: 10px 5px;
+  width: 210px;
+  border: 1px solid #3b3b3b;
+  border-radius: 5px;
+}
+
+button {
+  padding: 5px 10px;
+  margin: 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #f8f8f8;
+  color: #232323;
+  font-size: .9em;
+  font-weight: 900;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, .65);
+  transition: all .1s ease-in-out;
+  cursor: pointer;
+
+  &:not([disabled]):hover {
+    background-color: color.adjust($color: #f8f8f8, $lightness: -5%);
+  }
+
+  &:not([disabled]):active {
+    background-color: color.adjust($color: #f8f8f8, $lightness: -7%);
+    box-shadow: inset 1px 1px 5px rgba(0, 0, 0, .34);
+    color: #000000;
+  }
+
+  &[disabled] {
+    cursor: default;
+    opacity: .78;
+  }
+}
