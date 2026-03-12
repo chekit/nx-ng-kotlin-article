@@ -1,1 +1,9 @@
-<cmp-todo-item />
+@let todos = todos$ | async;
+
+<!-- @TODO: Create todo list component -->
+<div class="todo-list">
+  @for (todo of todos; track $index) {
+    <cmp-todo-item class="todo-list__item" [data]="todo" [todoId]="$index" />
+  }
+</div>
+<button class="add-new-btn" (click)="addNewTodo()">+ Add new</button>

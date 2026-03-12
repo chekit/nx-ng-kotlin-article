@@ -1,10 +1,16 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'cmp-todo-item',
-  imports: [],
   templateUrl: './todo-item.html',
   styleUrl: './todo-item.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TodoItem {}
+export class TodoItem {
+  data = input.required<any>();
+  todoId = input(0);
+
+  removeTodo() {
+    console.log('Remove todo');
+  }
+}

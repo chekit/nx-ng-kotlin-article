@@ -1,1 +1,14 @@
-<p>todo-item works!</p>
+<div class="content">
+  <label for="{{ 'todo-' + todoId() }}" class="todo-check">
+    <input
+      class="todo-check__checkbox"
+      type="checkbox"
+      name="{{ 'todo-' + todoId() }}"
+      id="{{ 'todo-' + todoId() }}"
+      [checked]="data().done" />
+  </label>
+  <h2>{{ data().title }}</h2>
+</div>
+<div class="manage">
+  <button class="delete-btn" (click)="removeTodo()">&#x1f5d1;</button>
+</div>

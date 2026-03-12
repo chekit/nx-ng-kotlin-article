@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/todo-list",
         "browser": "apps/todo-list/src/main.ts",
@@ -18,9 +20,15 @@
           {
             "glob": "**/*",
             "input": "apps/todo-list/public"
+          },
+          {
+            "glob": "data.json",
+            "input": "apps/todo-list/public"
           }
         ],
-        "styles": ["apps/todo-list/src/styles.scss"]
+        "styles": [
+          "apps/todo-list/src/styles.scss"
+        ]
       },
       "configurations": {
         "production": {
