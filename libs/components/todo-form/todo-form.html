@@ -1,4 +1,4 @@
-<form (submit)="onSubmit($event)" class="form">
+<form [formRoot]="form" class="form">
   <fieldset class="form__block">
     <label for="title" class="label">Title</label>
     <input class="input" type="text" [formField]="form.title" placeholder="Define ToDo Title" id="title" />
@@ -8,8 +8,8 @@
     <input class="input" type="text" [formField]="form.description" placeholder="Add description" id="description" />
   </fieldset>
   <fieldset class="form__block form__block--manage">
-    <button type="reset">Reset</button>
-    <button (click)="onCancel($event)">Cancel</button>
-    <button type="submit">Save</button>
+    <cmp-button [type]="'reset'">Reset</cmp-button>
+    <cmp-button (btnClick)="onCancel()">Cancel</cmp-button>
+    <cmp-button [type]="'submit'">Save</cmp-button>
   </fieldset>
 </form>

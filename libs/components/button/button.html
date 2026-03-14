@@ -1,0 +1,8 @@
+<button
+  [type]="type()"
+  [title]="btnTitle()"
+  [disabled]="disabled()"
+  (click)="btnClick.emit()"
+  (keydown.enter)="btnClick.emit()">
+  <ng-content />
+</button>

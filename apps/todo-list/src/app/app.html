@@ -1,6 +1,5 @@
 @let todos = todos$ | async;
 
-<!-- @TODO: Create todo list component -->
 <div class="todo-list">
   @for (todo of todos; track $index) {
     <cmp-todo-item class="todo-list__item" [data]="todo" [todoId]="$index" />
@@ -10,5 +9,4 @@
 @if (showForm()) {
   <cmp-todo-form (cancelForm)="onCancelForm()" />
 }
-<cmp-button />
-<button class="add-new-btn" (click)="addNewTodo()" [disabled]="showForm()">+ Add new</button>
+<cmp-button (btnClick)="addNewTodo()" [disabled]="showForm()">+ Add new</cmp-button>
