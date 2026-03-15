@@ -1,8 +1,9 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { Button, TodoForm, TodoItem } from '@nx-ng-kotlin/components';
-import { TodoService } from '@nx-ng-kotlin/services';
+import { ToDo, TodoService } from '@nx-ng-kotlin/services';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,7 @@ import { TodoService } from '@nx-ng-kotlin/services';
 })
 export class App {
   private todoService = inject(TodoService);
+  private destroyRef = inject(DestroyRef);
 
   protected todos$ = this.todoService.getTodos();
   protected showForm = signal(false);
@@ -22,5 +24,27 @@ export class App {
 
   protected onCancelForm(): void {
     this.showForm.set(false);
+  }
+
+  protected onSubmitForm(data: ToDo) {
+    this.todoService
+      .saveTodo(data)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        complete: () => {
+          this.showForm.set(false);
+        },
+      });
+  }
+
+  protected onRemoveTodo(id: number) {
+    this.todoService
+      .removeTodo(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        complete: () => {
+          alert('Removed');
+        },
+      });
   }
 }

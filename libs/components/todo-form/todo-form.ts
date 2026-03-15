@@ -1,7 +1,6 @@
-import { Component, DestroyRef, inject, output, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { TodoService } from '@nx-ng-kotlin/services';
+import { ToDo } from '@nx-ng-kotlin/services';
 import { Button } from '../button/button';
 
 @Component({
@@ -9,14 +8,13 @@ import { Button } from '../button/button';
   templateUrl: './todo-form.html',
   styleUrl: './todo-form.scss',
   imports: [FormField, FormRoot, Button],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodoForm {
   cancelForm = output();
+  submitForm = output<ToDo>();
 
-  private todoService = inject(TodoService);
-  private destroyRef = inject(DestroyRef);
-
-  private model = signal({ title: '', description: '' });
+  private model = signal<Required<ToDo>>({ title: '', description: '', done: false });
   protected form = form(
     this.model,
     ({ title }) => {
@@ -30,16 +28,7 @@ export class TodoForm {
   );
 
   protected onSubmit(): void {
-    const result = this.model();
-
-    this.todoService
-      .saveTodo(result)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        complete: () => {
-          this.cancelForm.emit();
-        },
-      });
+    this.submitForm.emit(this.model());
   }
 
   protected onCancel(): void {

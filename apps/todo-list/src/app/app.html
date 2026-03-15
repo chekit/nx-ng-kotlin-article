@@ -2,11 +2,11 @@
 
 <div class="todo-list">
   @for (todo of todos; track $index) {
-    <cmp-todo-item class="todo-list__item" [data]="todo" [todoId]="$index" />
+    <cmp-todo-item class="todo-list__item" [data]="todo" [todoId]="$index" (removeTodo)="onRemoveTodo($index)" />
   }
 </div>
 
 @if (showForm()) {
-  <cmp-todo-form (cancelForm)="onCancelForm()" />
+  <cmp-todo-form (cancelForm)="onCancelForm()" (submitForm)="onSubmitForm($event)" />
 }
 <cmp-button (btnClick)="addNewTodo()" [disabled]="showForm()">+ Add new</cmp-button>
