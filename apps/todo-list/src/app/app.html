@@ -1,12 +1,21 @@
 @let todos = data$ | async;
 
-<div class="todo-list">
-  @for (todo of todos; track $index) {
-    <cmp-todo-item class="todo-list__item" [data]="todo" [todoId]="$index" (removeTodo)="onRemoveTodo($index)" />
-  }
-</div>
+@if (todos?.length) {
+  <div class="todo-list" data-test="todo-list">
+    @for (todo of todos; track $index) {
+      <cmp-todo-item
+        class="todo-list__item"
+        [data]="todo"
+        [todoId]="$index"
+        (removeTodo)="onRemoveTodo($index)"
+        data-test="todo-item" />
+    }
+  </div>
+} @else {
+  <p class="empty-message" data-test="empty-message">No todos</p>
+}
 
 @if (showForm()) {
-  <cmp-todo-form (cancelForm)="onCancelForm()" (submitForm)="onSubmitForm($event)" />
+  <cmp-todo-form (cancelForm)="onCancelForm()" (submitForm)="onSubmitForm($event)" data-test="todo-form" />
 }
-<cmp-button (btnClick)="addNewTodo()" [disabled]="showForm()">+ Add new</cmp-button>
+<cmp-button (btnClick)="addNewTodo()" [disabled]="showForm()" data-test="add-todo-btn">+ Add new</cmp-button>

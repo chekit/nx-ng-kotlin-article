@@ -16,7 +16,8 @@
     "baseUrl": ".",
     "paths": {
       "@nx-ng-kotlin/components": ["libs/components/index.ts"],
-      "@nx-ng-kotlin/services": ["libs/services/index.ts"]
+      "@nx-ng-kotlin/services": ["libs/services/index.ts"],
+      "@nx-ng-kotlin/shared": ["libs/shared/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

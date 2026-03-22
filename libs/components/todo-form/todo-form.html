@@ -1,15 +1,15 @@
 <form [formRoot]="form" class="form">
   <fieldset class="form__block">
     <label for="title" class="label">Title</label>
-    <input class="input" type="text" [formField]="form.title" placeholder="Define ToDo Title" id="title" />
+    <input class="input" type="text" [formField]="form.title" placeholder="Define ToDo Title" id="title" data-test="title-input" />
   </fieldset>
   <fieldset class="form__block">
     <label for="description" class="label">Descrioption</label>
     <input class="input" type="text" [formField]="form.description" placeholder="Add description" id="description" />
   </fieldset>
   <fieldset class="form__block form__block--manage">
-    <cmp-button [type]="'reset'">Reset</cmp-button>
-    <cmp-button (btnClick)="onCancel()">Cancel</cmp-button>
-    <cmp-button [type]="'submit'">Save</cmp-button>
+    <cmp-button [type]="'reset'" [disabled]="!form().dirty()" data-test="reset-btn">Reset</cmp-button>
+    <cmp-button (btnClick)="onCancel()" data-test="cancel-btn">Cancel</cmp-button>
+    <cmp-button [type]="'submit'" [disabled]="!form().dirty()" data-test="save-btn">Save</cmp-button>
   </fieldset>
 </form>

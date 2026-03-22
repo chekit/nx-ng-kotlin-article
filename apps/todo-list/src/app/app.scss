@@ -25,32 +25,7 @@ $btnBGColor: #f8f8f8;
     margin-bottom: 20px;
   }
 
-  .add-new-btn {
-    padding: 5px 10px;
-    margin: 0;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    background-color: $btnBGColor;
-    color: #232323;
-    font-size: .9em;
-    font-weight: 900;
-    text-shadow: 1px 1px 0 rgba(255, 255, 255, .65);
-    transition: all .1s ease-in-out;
-    cursor: pointer;
-
-    &:not([disabled]):hover {
-      background-color: color.adjust($color: $btnBGColor, $lightness: -5%);
-    }
-
-    &:not([disabled]):active {
-      background-color: color.adjust($color: $btnBGColor, $lightness: -7%);
-      box-shadow: inset 1px 1px 5px rgba(0, 0, 0, .34);
-      color: #000000;
-    }
-
-    &[disabled] {
-      cursor: default;
-      opacity: .78;
-    }
+  .empty-message {
+    text-align: center;
   }
 }
