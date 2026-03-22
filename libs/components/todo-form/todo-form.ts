@@ -12,9 +12,9 @@ import { Button } from '../button/button';
 })
 export class TodoForm {
   cancelForm = output();
-  submitForm = output<ToDo>();
+  submitForm = output<Omit<ToDo, 'id'>>();
 
-  private model = signal<Required<ToDo>>({ title: '', description: '', done: false });
+  private model = signal<Omit<ToDo, 'id'>>({ title: '', description: '', done: false });
   protected form = form(
     this.model,
     ({ title }) => {

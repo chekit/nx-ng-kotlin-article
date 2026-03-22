@@ -8,12 +8,13 @@ describe('TodoItem', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TodoItem]
-    })
-    .compileComponents();
+      imports: [TodoItem],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(TodoItem);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('data', {});
+
     await fixture.whenStable();
   });
 
