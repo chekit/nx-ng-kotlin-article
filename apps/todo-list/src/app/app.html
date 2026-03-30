@@ -1,21 +1,33 @@
 @let todos = data$ | async;
 
+@if (globalErrorService.error()) {
+  @let message = globalErrorService.error()?.message;
+
+  <div class="error">
+    @if (message) {
+      @for (line of message; track $index) {
+        <p class="error__line">{{ line }}</p>
+      }
+    }
+  </div>
+}
+
 @if (todos?.length) {
-  <div class="todo-list" data-test="todo-list">
+  <div class="todo-list" data-testid="todo-list">
     @for (todo of todos; track $index) {
       <cmp-todo-item
         class="todo-list__item"
         [data]="todo"
         [todoId]="$index"
         (removeTodo)="onRemoveTodo($index)"
-        data-test="todo-item" />
+        data-testid="todo-item" />
     }
   </div>
 } @else {
-  <p class="empty-message" data-test="empty-message">No todos</p>
+  <p class="empty-message" data-testid="empty-message">No todos</p>
 }
 
 @if (showForm()) {
-  <cmp-todo-form (cancelForm)="onCancelForm()" (submitForm)="onSubmitForm($event)" data-test="todo-form" />
+  <cmp-todo-form (cancelForm)="onCancelForm()" (submitForm)="onSubmitForm($event)" data-testid="todo-form" />
 }
-<cmp-button (btnClick)="addNewTodo()" [disabled]="showForm()" data-test="add-todo-btn">+ Add new</cmp-button>
+<cmp-button (btnClick)="addNewTodo()" [disabled]="showForm()" data-testid="add-todo-btn">+ Add new</cmp-button>

@@ -21,6 +21,6 @@ export class SpecPageBase<T> {
   }
 
   protected getTestIdSelector(id: string): string {
-    return `[data-test=${id}]`;
+    return `[data-testid=${id}]`;
   }
 }
