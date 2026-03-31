@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
-import { Button, TodoForm, TodoItem } from '@nx-ng-kotlin/components';
+import { Button, ServiceMessageComponent, TodoForm, TodoItem } from '@nx-ng-kotlin/components';
 import { GlobalErrorService, ToDo, TodoService } from '@nx-ng-kotlin/services';
 import { startWith, Subject, switchMap } from 'rxjs';
 
@@ -10,7 +10,7 @@ import { startWith, Subject, switchMap } from 'rxjs';
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  imports: [RouterModule, TodoItem, AsyncPipe, TodoForm, Button],
+  imports: [RouterModule, TodoItem, AsyncPipe, TodoForm, Button, ServiceMessageComponent],
 })
 export class App {
   protected globalErrorService = inject(GlobalErrorService);
@@ -51,8 +51,10 @@ export class App {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         complete: () => {
-          this.showForm.set(false);
-          this.updateData.next(true);
+          if (!this.globalErrorService.error()) {
+            this.showForm.set(false);
+            this.updateData.next(true);
+          }
         },
       });
   }

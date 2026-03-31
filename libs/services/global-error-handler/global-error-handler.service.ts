@@ -1,10 +1,11 @@
 import { computed, Injectable, signal } from '@angular/core';
+import { GlobalError } from './models/global-error';
 
 @Injectable({
   providedIn: 'root',
 })
 export class GlobalErrorService {
-  private error$ = signal<{ type: number; message: string[] } | null>(null);
+  private error$ = signal<GlobalError | null>(null);
 
   error = computed(() => this.error$());
 

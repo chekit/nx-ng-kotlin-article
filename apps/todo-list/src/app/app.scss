@@ -28,18 +28,4 @@ $btnBGColor: #f8f8f8;
   .empty-message {
     text-align: center;
   }
-
-  .error {
-    padding: 20px;
-    margin: 20px 0;
-    background-color: #ffbbbb;
-    border-radius: 6px;
-    border: 1px solid #f48585;
-    text-align: center;
-
-    &__line {
-      margin: 0;
-      line-height: 1.3;
-    }
-  }
 }

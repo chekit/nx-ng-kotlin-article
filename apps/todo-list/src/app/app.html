@@ -3,13 +3,13 @@
 @if (globalErrorService.error()) {
   @let message = globalErrorService.error()?.message;
 
-  <div class="error">
+  <cmp-servce-message type="error">
     @if (message) {
       @for (line of message; track $index) {
-        <p class="error__line">{{ line }}</p>
+        <p>{{ line }}</p>
       }
     }
-  </div>
+  </cmp-servce-message>
 }
 
 @if (todos?.length) {
