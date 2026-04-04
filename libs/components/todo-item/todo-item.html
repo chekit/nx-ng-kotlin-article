@@ -6,9 +6,10 @@
         type="checkbox"
         name="{{ 'todo-' + todoId() }}"
         id="{{ 'todo-' + todoId() }}"
-        [checked]="data().done" />
+        [checked]="data().done"
+        (change)="finishTodo.emit($any($event.currentTarget)?.checked)" />
     </label>
-    <h2>{{ data().title }}</h2>
+    <h2 class="todo-title" [class.is-done]="data().done">{{ data().title }}</h2>
   </div>
   <div class="manage">
     <cmp-button (btnClick)="removeTodo.emit()">Delete</cmp-button>

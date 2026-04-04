@@ -14,12 +14,13 @@
 
 @if (todos?.length) {
   <div class="todo-list" data-testid="todo-list">
-    @for (todo of todos; track $index) {
+    @for (todo of todos; track todo.id) {
       <cmp-todo-item
         class="todo-list__item"
         [data]="todo"
-        [todoId]="$index"
-        (removeTodo)="onRemoveTodo($index)"
+        [todoId]="todo.id"
+        (removeTodo)="onRemoveTodo(todo.id)"
+        (finishTodo)="onFinishTodo($event, todo)"
         data-testid="todo-item" />
     }
   </div>

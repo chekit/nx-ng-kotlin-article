@@ -33,6 +33,16 @@ export class TodoService {
     );
   }
 
+  updateTodo(data: Partial<ToDo>): Observable<'success' | 'failure'> {
+    return this.http.put<any>(`/`, { body: data }).pipe(
+      catchError(() => {
+        console.log('TMP Remove', data);
+
+        return EMPTY;
+      }),
+    );
+  }
+
   removeTodo(id: number): Observable<'success' | 'failure'> {
     return this.http.delete<'success' | 'failure'>(`/${id}`).pipe(
       catchError(() => {

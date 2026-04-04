@@ -12,5 +12,6 @@ export class TodoItem {
   data = input.required<any>();
   todoId = input(0);
 
+  finishTodo = output<boolean>();
   removeTodo = output();
 }

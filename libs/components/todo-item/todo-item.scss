@@ -22,6 +22,12 @@
     gap: 10px;
   }
 
+  .todo-title {
+    &.is-done {
+      text-decoration: line-through;
+    }
+  }
+
   .todo-check {
     position: relative;
     display: block;

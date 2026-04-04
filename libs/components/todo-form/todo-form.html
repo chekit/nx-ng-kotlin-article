@@ -1,21 +1,29 @@
-<form [formRoot]="form" class="form">
+<form [formRoot]="todoForm" class="form">
   <fieldset class="form__block">
     <label for="title" class="label">Title</label>
     <input
       class="input"
       type="text"
-      [formField]="form.title"
+      [formField]="todoForm.title"
       placeholder="Define ToDo Title"
       id="title"
       data-testid="title-input" />
+    @if (todoForm.title().touched() && todoForm.title().invalid()) {
+      <p class="error">{{ todoForm.title().errors()[0].message }}</p>
+    }
   </fieldset>
   <fieldset class="form__block">
     <label for="description" class="label">Descrioption</label>
-    <input class="input" type="text" [formField]="form.description" placeholder="Add description" id="description" />
+    <input
+      class="input"
+      type="text"
+      [formField]="todoForm.description"
+      placeholder="Add description"
+      id="description" />
   </fieldset>
   <fieldset class="form__block form__block--manage">
-    <cmp-button [type]="'reset'" [disabled]="!form().dirty()" data-testid="reset-btn">Reset</cmp-button>
+    <cmp-button [type]="'reset'" [disabled]="!todoForm().dirty()" data-testid="reset-btn">Reset</cmp-button>
     <cmp-button (btnClick)="onCancel()" data-testid="cancel-btn">Cancel</cmp-button>
-    <cmp-button [type]="'submit'" [disabled]="!form().dirty()" data-testid="save-btn">Save</cmp-button>
+    <cmp-button [type]="'submit'" [disabled]="!todoForm().valid()" data-testid="save-btn">Save</cmp-button>
   </fieldset>
 </form>

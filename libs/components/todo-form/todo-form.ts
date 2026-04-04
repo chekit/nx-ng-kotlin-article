@@ -15,10 +15,12 @@ export class TodoForm {
   submitForm = output<Omit<ToDo, 'id'>>();
 
   private model = signal<Omit<ToDo, 'id'>>({ title: '', description: '', done: false });
-  protected form = form(
+  protected todoForm = form(
     this.model,
     ({ title }) => {
-      required(title);
+      required(title, {
+        message: 'This feald should be filled in',
+      });
     },
     {
       submission: {

@@ -21,7 +21,7 @@ export class App {
   private updateData = new Subject<boolean>();
 
   protected data$ = this.updateData.pipe(
-    startWith(true),
+    startWith([]),
     switchMap(() => this.todoService.getTodos()),
     takeUntilDestroyed(),
   );
@@ -67,6 +67,19 @@ export class App {
         complete: () => {
           alert('Removed');
           this.updateData.next(true);
+        },
+      });
+  }
+
+  protected onFinishTodo(isFinished: boolean, todo: ToDo): void {
+    this.todoService
+      .updateTodo({ ...todo, done: isFinished })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        complete: () => {
+          if (!this.globalErrorService.error()) {
+            this.updateData.next(true);
+          }
         },
       });
   }
