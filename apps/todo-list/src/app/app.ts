@@ -2,8 +2,8 @@ import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
-import { Button, ServiceMessageComponent, TodoForm, TodoItem } from '@nx-ng-kotlin/components';
-import { GlobalErrorService, ToDo, TodoService } from '@nx-ng-kotlin/services';
+import { Button, ServiceMessageComponent, TodoForm, TodoItem } from '@nx-ng-kotlin/ui';
+import { GlobalErrorService, ToDo, TodoService } from '@nx-ng-kotlin/core';
 import { startWith, Subject, switchMap } from 'rxjs';
 
 @Component({

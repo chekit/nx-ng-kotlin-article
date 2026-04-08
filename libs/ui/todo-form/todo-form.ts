@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { ToDo } from '@nx-ng-kotlin/services';
+import { ToDo } from '@nx-ng-kotlin/core';
 import { Button } from '../button/button';
 
 @Component({

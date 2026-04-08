@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { TodoService } from '@nx-ng-kotlin/services';
+import { TodoService } from '@nx-ng-kotlin/core';
 import { of } from 'rxjs';
 import { App } from './app';
 import { AppPage } from './app.spec-page';

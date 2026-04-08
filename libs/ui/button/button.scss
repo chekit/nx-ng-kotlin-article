@@ -1,4 +1,4 @@
-@use "sass:color";
+@use 'sass:color';
 
 :host {
   button {
@@ -8,10 +8,10 @@
     border: 1px solid #ccc;
     background-color: #f8f8f8;
     color: #232323;
-    font-size: .9em;
+    font-size: 0.9em;
     font-weight: 900;
-    text-shadow: 1px 1px 0 rgba(255, 255, 255, .65);
-    transition: all .1s ease-in-out;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.65);
+    transition: all 0.1s ease-in-out;
     cursor: pointer;
 
     &:not([disabled]):hover {
@@ -20,14 +20,14 @@
 
     &:not([disabled]):active {
       background-color: color.adjust($color: #f8f8f8, $lightness: -7%);
-      box-shadow: inset 1px 1px 5px rgba(0, 0, 0, .34);
+      box-shadow: inset 1px 1px 5px rgba(0, 0, 0, 0.34);
       color: #000000;
     }
 
     &[disabled] {
       cursor: default;
       color: #494949;
-      opacity: .78;
+      opacity: 0.78;
     }
   }
 }

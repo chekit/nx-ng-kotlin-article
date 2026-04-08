@@ -1,4 +1,4 @@
-@use "sass:color";
+@use 'sass:color';
 
 :host {
   display: block;
@@ -33,7 +33,7 @@
   cursor: pointer;
 
   &:hover {
-    color: black
+    color: black;
   }
 }
 
@@ -47,5 +47,4 @@
 .error {
   color: red;
   font-style: italic;
-
 }

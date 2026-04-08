@@ -1,18 +1,16 @@
 {
-  "name": "components",
+  "name": "core",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/components",
-  "prefix": "cmp",
+  "sourceRoot": "libs/core",
+  "prefix": "lib",
   "projectType": "library",
   "tags": [],
   "targets": {
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": [
-        "{options.reportsDirectory}"
-      ],
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "reportsDirectory": "../../coverage/libs/components"
+        "reportsDirectory": "../../coverage/libs/core"
       }
     },
     "lint": {
