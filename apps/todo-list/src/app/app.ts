@@ -2,18 +2,19 @@ import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
-import { Button, ServiceMessageComponent, TodoForm, TodoItem } from '@nx-ng-kotlin/ui';
-import { GlobalErrorService, ToDo, TodoService } from '@nx-ng-kotlin/core';
+import { GlobalErrorService, GlobalLoaderService, ToDo, TodoService } from '@nx-ng-kotlin/core';
+import { Button, LoaderComponent, ServiceMessage, TodoForm, TodoItem } from '@nx-ng-kotlin/ui';
 import { startWith, Subject, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  imports: [RouterModule, TodoItem, AsyncPipe, TodoForm, Button, ServiceMessageComponent],
+  imports: [RouterModule, TodoItem, AsyncPipe, TodoForm, Button, ServiceMessage, LoaderComponent],
 })
 export class App {
   protected globalErrorService = inject(GlobalErrorService);
+  protected globalLoaderService = inject(GlobalLoaderService);
 
   private todoService = inject(TodoService);
   private destroyRef = inject(DestroyRef);

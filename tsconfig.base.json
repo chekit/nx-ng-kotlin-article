@@ -15,7 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@nx-ng-kotlin/shared": ["libs/shared/src/index.ts"],
+      "@nx-ng-kotlin/shared": ["libs/shared/index.ts"],
       "@nx-ng-kotlin/core": ["libs/core/index.ts"],
       "@nx-ng-kotlin/ui": ["libs/ui/index.ts"]
     }

@@ -3,7 +3,11 @@ import { Component, input } from '@angular/core';
 @Component({
   selector: 'cmp-servce-message',
   template: `
-    <div class="service-message" [class.is-error]="type() === 'error'" [class.is-success]="type() === 'success'">
+    <div
+      class="service-message"
+      [class.is-error]="type() === 'error'"
+      [class.is-success]="type() === 'success'"
+      [class.is-note]="type() === 'note'">
       <ng-content />
     </div>
   `,
@@ -14,6 +18,11 @@ import { Component, input } from '@angular/core';
       border-radius: 6px;
 
       text-align: center;
+
+      &.is-note {
+        background-color: #bbe0ff;
+        border: 1px solid #85acf4;
+      }
 
       &.is-error {
         background-color: #ffbbbb;
@@ -32,6 +41,6 @@ import { Component, input } from '@angular/core';
     }
   `,
 })
-export class ServiceMessageComponent {
-  type = input.required<'error' | 'success'>();
+export class ServiceMessage {
+  type = input.required<'error' | 'success' | 'note'>();
 }

@@ -1,9 +1,13 @@
 @let todos = data$ | async;
 
+@if (globalLoaderService.isLoading()) {
+  <cmp-loader />
+}
+
 @if (globalErrorService.error()) {
   @let message = globalErrorService.error()?.message;
 
-  <cmp-servce-message type="error">
+  <cmp-servce-message type="error" data-testid="error-message">
     @if (message) {
       @for (line of message; track $index) {
         <p>{{ line }}</p>
@@ -25,7 +29,9 @@
     }
   </div>
 } @else {
-  <p class="empty-message" data-testid="empty-message">No todos</p>
+  <cmp-servce-message type="note" data-testid="empty-message">
+    <p>No todos</p>
+  </cmp-servce-message>
 }
 
 @if (showForm()) {
