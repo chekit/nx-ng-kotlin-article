@@ -66,7 +66,6 @@ export class App {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         complete: () => {
-          alert('Removed');
           this.updateData.next(true);
         },
       });
