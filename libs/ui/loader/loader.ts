@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { DEFAULT_LOADING_MESSAGE } from '@nx-ng-kotlin/core';
 
 @Component({
   selector: 'cmp-loader',
-  template: '<p>Loading...</p>',
+  template: '<p>{{ message() }}</p>',
   styles: `
     :host {
       position: fixed;
@@ -20,4 +21,6 @@ import { Component } from '@angular/core';
     }
   `,
 })
-export class LoaderComponent {}
+export class LoaderComponent {
+  message = input<string>(DEFAULT_LOADING_MESSAGE);
+}

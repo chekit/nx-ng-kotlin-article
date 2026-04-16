@@ -1,7 +1,7 @@
 @let todos = data$ | async;
 
 @if (globalLoaderService.isLoading()) {
-  <cmp-loader />
+  <cmp-loader [message]="globalLoaderService.loadingMessage()" />
 }
 
 @if (globalErrorService.error()) {

@@ -10,7 +10,9 @@ export function globalLoaderInterceptor(
   const globalLoaderService = inject(GlobalLoaderService);
 
   return next(req).pipe(
-    tap(() => globalLoaderService.setLoadingState()),
+    tap(() =>
+      req.method !== 'GET' ? globalLoaderService.setLoadingState('Updating...') : globalLoaderService.setLoadingState(),
+    ),
     finalize(() => globalLoaderService.resetLoadingState()),
   );
 }
