@@ -19,13 +19,22 @@
   .content {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 20px;
+  }
+
+  .is-done {
+    text-decoration: line-through;
   }
 
   .todo-title {
-    &.is-done {
-      text-decoration: line-through;
-    }
+    margin-top: 0;
+    margin-bottom: .3em;
+  }
+
+  .todo-text {
+    margin: 0;
+    font-style: italic;
+    color: #7e7e7e;
   }
 
   .todo-check {

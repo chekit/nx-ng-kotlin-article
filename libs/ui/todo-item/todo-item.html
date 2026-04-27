@@ -9,7 +9,12 @@
         [checked]="data().done"
         (change)="finishTodo.emit($any($event.currentTarget)?.checked)" />
     </label>
-    <h2 class="todo-title" [class.is-done]="data().done">{{ data().title }}</h2>
+    <div class="todo-data">
+      <h2 class="todo-title" [class.is-done]="data().done" data-testid="todo-title">{{ data().title }}</h2>
+      @if (data().description) {
+        <p class="todo-text" [class.is-done]="data().done" data-testid="todo-description">{{ data().description }}</p>
+      }
+    </div>
   </div>
   <div class="manage">
     <cmp-button (btnClick)="removeTodo.emit()">Delete</cmp-button>

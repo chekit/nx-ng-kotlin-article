@@ -2,11 +2,13 @@
   {
     "id": 1,
     "title": "Create app",
+    "description": "Simple ToDo app with Angular",
     "done": true
   },
   {
     "id": 2,
     "title": "Create rest api",
+    "description": "SpringBoot app",
     "done": false
   }
 ]
