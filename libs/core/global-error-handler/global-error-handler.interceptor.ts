@@ -11,7 +11,7 @@ export function errorHandlerInterceptor(
 
   return next(req).pipe(
     catchError((err) => {
-      globalErrorService.setError(err.status, [`Something bad happend:`, err.message]);
+      globalErrorService.setError(err.status, [`Failed to complete the request:`, err.message]);
 
       return EMPTY;
     }),
