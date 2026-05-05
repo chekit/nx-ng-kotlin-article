@@ -1,3 +1,5 @@
 {
-  "nxConsole.nxWorkspacePath": "nx-ng-kotlin"
+  "nxConsole.nxWorkspacePath": "nx-ng-kotlin",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "interactive"
 }
