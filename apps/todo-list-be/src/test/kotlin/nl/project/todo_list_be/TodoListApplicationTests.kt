@@ -1,4 +1,4 @@
-package nl.project.todo_list
+package nl.project.todo_list_be
 
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest

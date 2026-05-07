@@ -8,8 +8,8 @@
 		<version>4.0.6</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.project</groupId>
-	<artifactId>todo-list</artifactId>
+	<groupId>nl.project</groupId>
+	<artifactId>todo-list-be</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

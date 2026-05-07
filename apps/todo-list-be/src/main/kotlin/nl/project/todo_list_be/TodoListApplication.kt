@@ -1,4 +1,4 @@
-package nl.project.todo_list
+package nl.project.todo_list_be
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
