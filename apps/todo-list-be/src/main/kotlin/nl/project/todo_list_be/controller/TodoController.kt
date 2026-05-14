@@ -7,6 +7,6 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/todos")
 class TodoController {
-  @GetMapping("/", "")
+  @GetMapping(value = ["/", ""])
   fun getTodos(): String = "Greetings from Spring Boot!"
 }
