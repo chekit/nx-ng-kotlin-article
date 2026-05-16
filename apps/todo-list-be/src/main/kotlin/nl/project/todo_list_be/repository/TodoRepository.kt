@@ -10,11 +10,20 @@ class TodoRepository {
 
   fun getAll() = dataSource
   fun get(id: Int) = dataSource.find { it.id == id }
-  fun add(data: Todo) = dataSource.add(data)
-  fun update(id: Int, data: TodoDto) = dataSource.find { it.id == id }?.apply {
-    title = if (title == data.title) title else data.title;
-    description = if (description == data.description) description else data.description;
-    completed = if (completed == data.completed) completed else data.completed;
+  fun add(data: TodoDto): Boolean {
+    val nextId = getAll().size + 1;
+    val title = data.title!!;
+    val description = data.description.orEmpty();
+    val completed = data.completed ?: false;
+
+    val todo = Todo(nextId, title, description, completed);
+
+    return dataSource.add(todo)
+  }
+  fun update(id: Int, data: Todo) = dataSource.find { it.id == id }?.apply {
+    title = data.title;
+    description = data.description;
+    completed = data.completed;
   }
   fun delete(id: Int) = dataSource.removeIf { it.id == id }
 }
