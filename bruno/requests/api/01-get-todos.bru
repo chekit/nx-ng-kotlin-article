@@ -1,0 +1,15 @@
+meta {
+  name: GET /api/todos
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/todos
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+

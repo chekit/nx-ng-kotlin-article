@@ -1,0 +1,29 @@
+meta {
+  name: PATCH /api/todos/{id}
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/todos/:id
+  body: json
+  auth: none
+}
+
+params:path {
+  id: {{$randomInt}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "description": "{{$randomProduct}}",
+    "done": {{done}},
+    "title": "{{$randomLoremWord}}"
+  }
+}
+

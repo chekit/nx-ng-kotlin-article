@@ -16,22 +16,26 @@ class TodoService(val todoRepository: TodoRepository) {
   fun getTodoList(): List<Todo> = todoRepository.findAll()
 
   @Transactional(readOnly = true)
-  fun getTodoById(id: Int): Todo? = todoRepository.findById(id)
-    .orElseThrow { ResponseStatusException(HttpStatus.NO_CONTENT, "Todo with id $id does not exist") }
+  fun getTodoById(id: Int): Todo = todoRepository.findById(id)
+    .orElseThrow { ResponseStatusException(HttpStatus.NOT_FOUND, "Todo with id $id does not exist") }
 
   fun addTodo(data: TodoDto): Boolean = todoRepository.save(data.toEntity()).let { true }
 
-  fun updateTodoById(id: Int, data: TodoDto): Todo? {
+  fun updateTodoById(id: Int, data: TodoDto): Todo {
     val todo = todoRepository.findById(id)
-      .orElseThrow { ResponseStatusException(HttpStatus.NO_CONTENT, "Todo with id $id does not exist") }
+      .orElseThrow { ResponseStatusException(HttpStatus.NOT_FOUND, "Todo with id $id does not exist") }
 
     data.title.let { todo.title = it }
     data.description?.let { todo.description = it }
     data.done?.let { todo.done = it }
 
-    return todoRepository.save(todo);
+    return todoRepository.save(todo)
   }
 
-  fun deleteTodoById(id: Int): Boolean = todoRepository.deleteById(id).let { true }
+  fun deleteTodoById(id: Int): Boolean {
+    val todo = getTodoById(id)
+    todoRepository.delete(todo)
+    return true
+  }
 }
 

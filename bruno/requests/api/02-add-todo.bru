@@ -1,0 +1,25 @@
+meta {
+  name: POST /api/todos
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/todos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "description": "{{$randomProduct}}",
+    "done": {{done}},
+    "title": "{{$randomLoremWord}}"
+  }
+}
+
