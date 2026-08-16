@@ -4,7 +4,7 @@ import jakarta.persistence.*
 
 @Entity
 @Table(name = "todos")
-data class Todo(
+class Todo(
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   var id: Int = 0,
@@ -13,7 +13,7 @@ data class Todo(
   var title: String,
 
   @Column(nullable = false, length = 100)
-  var description: String = "",
+  var description: String,
 
   @Column(nullable = false)
   var done: Boolean = false

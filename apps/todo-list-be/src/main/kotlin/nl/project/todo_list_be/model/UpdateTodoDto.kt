@@ -4,18 +4,19 @@ import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
 
-data class TodoDto(
-  @field:NotBlank(message = "Title can't be blank")
+data class UpdateTodoDto (
   @field:Size(max = 100, message = "Title can't exceed 100 characters")
-  var title: String,
+  var title: String? = null,
 
   @field:Size(max = 100, message = "Description can't exceed 100 characters")
-  var description: String? = "",
-  @field:NotNull(message = "Done field should be a boolean value") var done: Boolean? = false
+  var description: String? = null,
+
+  var done: Boolean? = null
 )
 
-fun TodoDto.toEntity() = Todo(
-  title = this.title,
+fun UpdateTodoDto.toEntity() = Todo(
+  title = this.title ?: "" ,
   description = this.description ?: "",
   done = this.done ?: false
 )
+

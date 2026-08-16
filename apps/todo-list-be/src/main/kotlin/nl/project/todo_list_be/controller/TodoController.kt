@@ -1,8 +1,9 @@
 package nl.project.todo_list_be.controller
 
 import jakarta.validation.Valid
+import nl.project.todo_list_be.model.CreateTodoDto
 import nl.project.todo_list_be.model.Todo
-import nl.project.todo_list_be.model.TodoDto
+import nl.project.todo_list_be.model.UpdateTodoDto
 import nl.project.todo_list_be.service.TodoService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
@@ -18,12 +19,13 @@ class TodoController(val todoService: TodoService) {
 
   @PostMapping("/", "")
   @ResponseStatus(HttpStatus.CREATED)
-  fun addTodo(@Valid @RequestBody todo: TodoDto): Boolean = todoService.addTodo(todo)
+  fun addTodo(@Valid @RequestBody todo: CreateTodoDto): Todo = todoService.addTodo(todo)
 
   @PatchMapping("/{id}")
-  fun updateTodo(@PathVariable id: Int, @Valid @RequestBody todo: TodoDto): Todo = todoService.updateTodoById(id, todo)
+  fun updateTodo(@PathVariable id: Int, @Valid @RequestBody todo: UpdateTodoDto): Todo =
+    todoService.updateTodoById(id, todo)
 
   @DeleteMapping("/{id}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
-  fun removeTodo(@PathVariable id: Int): Boolean = todoService.deleteTodoById(id)
+  fun removeTodo(@PathVariable id: Int): Unit = todoService.deleteTodoById(id)
 }
