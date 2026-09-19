@@ -46,6 +46,17 @@
           ],
           "outputHashing": "all"
         },
+        "local": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/todo-list/src/app/environments/environment.ts",
+              "with": "apps/todo-list/src/app/environments/environment.local.ts"
+            }
+          ]
+        },
         "development": {
           "optimization": false,
           "extractLicenses": false,
@@ -63,6 +74,9 @@
         },
         "development": {
           "buildTarget": "todo-list:build:development"
+        },
+        "local": {
+          "buildTarget": "todo-list:build:local"
         }
       },
       "defaultConfiguration": "development"

@@ -1,3 +1,5 @@
+export { dataSourceInterceptor } from './data-source/data-source.interceptor';
+export { DataSource, DataSourceUri } from './data-source/data-source.token';
 export { errorHandlerInterceptor } from './global-error-handler/global-error-handler.interceptor';
 export { GlobalErrorService } from './global-error-handler/global-error-handler.service';
 export { globalLoaderInterceptor } from './global-loader/global-loader.interceptor';

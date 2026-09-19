@@ -2,16 +2,18 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, EMPTY, Observable } from 'rxjs';
 import { ToDo } from './todo.model';
+import {DataSource} from "../data-source/data-source.token";
 
 @Injectable({
   providedIn: 'root',
 })
 export class TodoService {
   private http = inject(HttpClient);
+  private dataSource = inject(DataSource);
 
   getTodos(): Observable<ToDo[]> {
     return this.http
-      .get<ToDo[]>('data.json', {
+      .get<ToDo[]>(this.dataSource, {
         responseType: 'json',
       })
       .pipe(

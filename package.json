@@ -4,6 +4,7 @@
   "license": "MIT",
   "scripts": {
     "start": "nx serve",
+    "start:local": "nx serve --configuration=local",
     "docker": "docker-compose -f apps/todo-list-be/src/main/docker/docker-compose.yml up --detach",
     "docker-down": "docker-compose -f apps/todo-list-be/src/main/docker/docker-compose.yml down -v"
   },
