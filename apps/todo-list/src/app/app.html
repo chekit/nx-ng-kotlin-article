@@ -7,13 +7,13 @@
 @if (globalErrorService.error()) {
   @let message = globalErrorService.error()?.message;
 
-  <cmp-servce-message type="error" data-testid="error-message">
+  <cmp-service-message type="error" data-testid="error-message">
     @if (message) {
       @for (line of message; track $index) {
         <p>{{ line }}</p>
       }
     }
-  </cmp-servce-message>
+  </cmp-service-message>
 }
 
 @if (todos?.length) {
@@ -29,9 +29,9 @@
     }
   </div>
 } @else {
-  <cmp-servce-message type="note" data-testid="empty-message">
+  <cmp-service-message type="note" data-testid="empty-message">
     <p>No todos</p>
-  </cmp-servce-message>
+  </cmp-service-message>
 }
 
 @if (showForm()) {

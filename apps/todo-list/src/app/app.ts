@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { GlobalErrorService, GlobalLoaderService, ToDo, TodoService } from '@nx-ng-kotlin/core';
@@ -10,6 +10,7 @@ import { startWith, Subject, switchMap } from 'rxjs';
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterModule, TodoItem, AsyncPipe, TodoForm, Button, ServiceMessage, LoaderComponent],
 })
 export class App {
