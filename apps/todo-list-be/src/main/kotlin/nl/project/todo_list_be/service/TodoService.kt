@@ -25,8 +25,8 @@ class TodoService(val todoRepository: TodoRepository) {
     val todo = todoRepository.findById(id)
       .orElseThrow { TodoNotFoundException(id) }
 
-    data.title.let { todo.title = it ?: todo.title }
-    data.description?.let { todo.description = it ?: todo.description }
+    data.title?.let { todo.title = it }
+    data.description?.let { todo.description = it }
     data.done?.let { todo.done = it }
 
     return todoRepository.save(todo)
