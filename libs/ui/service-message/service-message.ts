@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 @Component({
-  selector: 'cmp-servce-message',
+  selector: 'cmp-service-message',
   template: `
     <div
       class="service-message"

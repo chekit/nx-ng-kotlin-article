@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { errorHandlerInterceptor, globalLoaderInterceptor } from '@nx-ng-kotlin/core';
@@ -9,6 +9,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(appRoutes),
     provideZonelessChangeDetection(),
-    provideHttpClient(withInterceptors([globalLoaderInterceptor, errorHandlerInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([globalLoaderInterceptor, errorHandlerInterceptor])),
   ],
 };

@@ -18,7 +18,12 @@
       "@nx-ng-kotlin/shared": ["libs/shared/index.ts"],
       "@nx-ng-kotlin/core": ["libs/core/index.ts"],
       "@nx-ng-kotlin/ui": ["libs/ui/index.ts"]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["node_modules", "tmp"]
 }
