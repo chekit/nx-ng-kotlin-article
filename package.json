@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "start": "nx serve"
+    "start": "nx serve",
+    "docker": "docker-compose -f apps/todo-list-be/src/main/docker/docker-compose.yml up --detach",
+    "docker-down": "docker-compose -f apps/todo-list-be/src/main/docker/docker-compose.yml down -v"
   },
   "private": true,
   "dependencies": {
@@ -31,6 +33,7 @@
     "@nx/eslint": "23.2.1",
     "@nx/eslint-plugin": "23.2.1",
     "@nx/js": "23.2.1",
+    "@nx/maven": "23.2.1",
     "@nx/playwright": "23.2.1",
     "@nx/vite": "23.2.1",
     "@nx/vitest": "23.2.1",

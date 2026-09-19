@@ -49,6 +49,17 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/maven",
+      "include": ["apps/todo-list-be/**/*"],
+      "options": {
+        "verbose": false,
+        "groupId": "nl.project",
+        "parentProject": "backend-parent",
+        "rootPom": "pom.xml",
+        "targetNamePrefix": "mvn-"
+      }
     }
   ],
   "generators": {

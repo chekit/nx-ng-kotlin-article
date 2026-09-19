@@ -1,0 +1,15 @@
+{
+  "name": "todo-list-be",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/todo-list-be/src",
+  "targets": {
+    "run": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mvn spring-boot:run",
+        "cwd": "apps/todo-list-be"
+      }
+    }
+  }
+}
