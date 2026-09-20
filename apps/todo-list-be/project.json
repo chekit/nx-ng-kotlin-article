@@ -9,7 +9,8 @@
       "options": {
         "command": "mvn spring-boot:run",
         "cwd": "apps/todo-list-be"
-      }
+      },
+      "continuous": true
     }
   }
 }

@@ -5,6 +5,9 @@
   "prefix": "app",
   "sourceRoot": "apps/todo-list/src",
   "tags": [],
+  "implicitDependencies": [
+    "todo-list-be"
+  ],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -79,7 +82,13 @@
           "buildTarget": "todo-list:build:local"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "dependsOn": [
+        {
+          "projects": ["todo-list-be"],
+          "target": "run"
+        }
+      ]
     },
     "lint": {
       "executor": "@nx/eslint:lint"

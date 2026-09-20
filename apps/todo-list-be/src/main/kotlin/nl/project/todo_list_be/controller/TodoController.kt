@@ -8,6 +8,7 @@ import nl.project.todo_list_be.service.TodoService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
 
+@CrossOrigin(origins = ["http://localhost:4200"])
 @RestController
 @RequestMapping("/api/todos")
 class TodoController(val todoService: TodoService) {

@@ -20,7 +20,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: DataSource,
       useFactory: () => {
-        return environment.isLocal ? `/data.json` : '/';
+        return environment.isLocal ? `/data.json` : '/todos';
       }
     },
     {

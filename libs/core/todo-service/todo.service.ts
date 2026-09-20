@@ -26,7 +26,7 @@ export class TodoService {
   }
 
   saveTodo(data: Omit<ToDo, 'id'>): Observable<ToDo> {
-    return this.http.post<ToDo>('/', { body: data }).pipe(
+    return this.http.post<ToDo>(this.dataSource, data).pipe(
       catchError(() => {
         console.log('TMP Post', data);
 
@@ -36,7 +36,8 @@ export class TodoService {
   }
 
   updateTodo(data: Partial<ToDo>): Observable<'success' | 'failure'> {
-    return this.http.put<any>(`/`, { body: data }).pipe(
+    const { id, ...body } = data;
+    return this.http.patch<'success' | 'failure'>(`${this.dataSource}/${id}`, body).pipe(
       catchError(() => {
         console.log('TMP Remove', data);
 
@@ -46,7 +47,7 @@ export class TodoService {
   }
 
   removeTodo(id: number): Observable<'success' | 'failure'> {
-    return this.http.delete<'success' | 'failure'>(`/${id}`).pipe(
+    return this.http.delete<'success' | 'failure'>(`${this.dataSource}/${id}`).pipe(
       catchError(() => {
         console.log('TMP Remove', id);
 
