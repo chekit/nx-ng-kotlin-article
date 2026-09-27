@@ -10,7 +10,33 @@
         "command": "mvn spring-boot:run",
         "cwd": "apps/todo-list-be"
       },
+      "dependsOn": [
+        "docker:up"
+      ],
       "continuous": true
+    },
+    "docker:up": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "echo 🧱 Start Docker",
+          "cd apps/todo-list-be/src/main/docker && docker-compose -f docker-compose.yml up -d"
+        ],
+        "parallel": false
+      },
+      "dependsOn": [
+        "docker:down"
+      ]
+    },
+    "docker:down": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "echo 🚦 Stop Docker",
+          "cd apps/todo-list-be/src/main/docker && docker-compose -f docker-compose.yml down"
+        ],
+        "parallel": false
+      }
     }
   }
 }
