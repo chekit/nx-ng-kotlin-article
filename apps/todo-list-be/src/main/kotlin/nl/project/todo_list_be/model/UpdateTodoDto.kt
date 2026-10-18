@@ -3,7 +3,9 @@ package nl.project.todo_list_be.model
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
+import kotlin.js.JsExport
 
+@JsExport
 data class UpdateTodoDto (
   @field:Size(max = 100, message = "Title can't exceed 100 characters")
   var title: String? = null,

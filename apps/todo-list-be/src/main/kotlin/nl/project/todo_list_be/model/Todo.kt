@@ -1,7 +1,9 @@
 package nl.project.todo_list_be.model
 
 import jakarta.persistence.*
+import kotlin.js.JsExport
 
+@JsExport
 @Entity
 @Table(name = "todos")
 class Todo(
