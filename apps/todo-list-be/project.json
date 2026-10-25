@@ -37,6 +37,13 @@
         ],
         "parallel": false
       }
+    },
+    "export-openapi": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "./mvnw test -Dtest=OpenApiExportTest",
+        "cwd": "apps/todo-list-be"
+      }
     }
   }
 }
