@@ -87,7 +87,8 @@
         {
           "projects": ["todo-list-be"],
           "target": "run"
-        }
+        },
+        "generate-api"
       ]
     },
     "lint": {
@@ -105,6 +106,12 @@
         "port": 4200,
         "staticFilePath": "dist/apps/todo-list/browser",
         "spa": true
+      }
+    },
+    "generate-api": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm openapi-ts"
       }
     }
   }

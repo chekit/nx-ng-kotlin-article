@@ -7,3 +7,4 @@ export { GlobalLoaderService } from './global-loader/global-loader.service';
 export { DEFAULT_LOADING_MESSAGE } from './global-loader/models/constants';
 export type { ToDo } from './todo-service/todo.model';
 export { TodoService } from './todo-service/todo.service';
+export type * as api from './models/api-shema'
