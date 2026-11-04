@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.*
 @RestController
 @RequestMapping("/api/todos")
 class TodoController(val todoService: TodoService) {
-  @GetMapping("/", "")
+  @GetMapping
   fun getTodos(): List<Todo> = todoService.getTodoList()
 
   @GetMapping("/{id}")
   fun getTodo(@PathVariable id: Int): Todo = todoService.getTodoById(id)
 
-  @PostMapping("/", "")
+  @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   fun addTodo(@Valid @RequestBody todo: CreateTodoDto): Todo = todoService.addTodo(todo)
 

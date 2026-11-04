@@ -27,7 +27,7 @@ export type GetTodosData = {
   body?: never;
   path?: never;
   query?: never;
-  url: '/api/todos/';
+  url: '/api/todos';
 };
 
 export type GetTodosResponses = {
@@ -43,7 +43,7 @@ export type AddTodoData = {
   body: CreateTodoDto;
   path?: never;
   query?: never;
-  url: '/api/todos/';
+  url: '/api/todos';
 };
 
 export type AddTodoResponses = {
@@ -54,38 +54,6 @@ export type AddTodoResponses = {
 };
 
 export type AddTodoResponse = AddTodoResponses[keyof AddTodoResponses];
-
-export type GetTodos1Data = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: '/api/todos';
-};
-
-export type GetTodos1Responses = {
-  /**
-   * OK
-   */
-  200: Array<Todo>;
-};
-
-export type GetTodos1Response = GetTodos1Responses[keyof GetTodos1Responses];
-
-export type AddTodo1Data = {
-  body: CreateTodoDto;
-  path?: never;
-  query?: never;
-  url: '/api/todos';
-};
-
-export type AddTodo1Responses = {
-  /**
-   * Created
-   */
-  201: Todo;
-};
-
-export type AddTodo1Response = AddTodo1Responses[keyof AddTodo1Responses];
 
 export type RemoveTodoData = {
   body?: never;

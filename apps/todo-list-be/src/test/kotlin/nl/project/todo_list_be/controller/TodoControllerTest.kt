@@ -26,8 +26,10 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 
+import nl.project.todo_list_be.config.WebConfig
+
 @WebMvcTest(TodoController::class)
-@Import(GlobalExceptionHandler::class)
+@Import(GlobalExceptionHandler::class, WebConfig::class)
 class TodoControllerTest {
 
   @Autowired
