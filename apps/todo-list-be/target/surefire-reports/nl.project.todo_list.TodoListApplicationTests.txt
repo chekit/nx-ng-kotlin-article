@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: nl.project.todo_list.TodoListApplicationTests
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.718 s -- in nl.project.todo_list.TodoListApplicationTests

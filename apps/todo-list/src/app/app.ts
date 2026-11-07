@@ -1,16 +1,15 @@
-import { AsyncPipe } from '@angular/common';
-import { Component, DestroyRef, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterModule } from '@angular/router';
-import { GlobalErrorService, GlobalLoaderService, ToDo, TodoService } from '@nx-ng-kotlin/core';
-import { Button, LoaderComponent, ServiceMessage, TodoForm, TodoItem } from '@nx-ng-kotlin/ui';
-import { startWith, Subject, switchMap } from 'rxjs';
+import {AsyncPipe} from '@angular/common';
+import {ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {RouterModule} from '@angular/router';
+import {api, GlobalErrorService, GlobalLoaderService, TodoService} from '@nx-ng-kotlin/core';
+import {Button, LoaderComponent, ServiceMessage, TodoForm, TodoItem} from '@nx-ng-kotlin/ui';
+import {startWith, Subject, switchMap} from 'rxjs';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterModule, TodoItem, AsyncPipe, TodoForm, Button, ServiceMessage, LoaderComponent],
 })
 export class App {
@@ -47,7 +46,7 @@ export class App {
     this.showForm.set(false);
   }
 
-  protected onSubmitForm(data: Omit<ToDo, 'id'>) {
+  protected onSubmitForm(data: Omit<api.Todo, 'id'>) {
     this.todoService
       .saveTodo(data)
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -72,9 +71,9 @@ export class App {
       });
   }
 
-  protected onFinishTodo(isFinished: boolean, todo: ToDo): void {
+  protected onFinishTodo(isFinished: boolean, todo: api.Todo): void {
     this.todoService
-      .updateTodo({ ...todo, done: isFinished })
+      .updateTodo({...todo, done: isFinished})
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         complete: () => {

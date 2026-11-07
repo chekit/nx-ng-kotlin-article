@@ -5,6 +5,9 @@
   "prefix": "app",
   "sourceRoot": "apps/todo-list/src",
   "tags": [],
+  "implicitDependencies": [
+    "todo-list-be"
+  ],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -46,6 +49,17 @@
           ],
           "outputHashing": "all"
         },
+        "local": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/todo-list/src/app/environments/environment.ts",
+              "with": "apps/todo-list/src/app/environments/environment.local.ts"
+            }
+          ]
+        },
         "development": {
           "optimization": false,
           "extractLicenses": false,
@@ -63,9 +77,19 @@
         },
         "development": {
           "buildTarget": "todo-list:build:development"
+        },
+        "local": {
+          "buildTarget": "todo-list:build:local"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "dependsOn": [
+        {
+          "projects": ["todo-list-be"],
+          "target": "run"
+        },
+        "generate-api"
+      ]
     },
     "lint": {
       "executor": "@nx/eslint:lint"
@@ -82,6 +106,12 @@
         "port": 4200,
         "staticFilePath": "dist/apps/todo-list/browser",
         "spa": true
+      }
+    },
+    "generate-api": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm openapi-ts"
       }
     }
   }

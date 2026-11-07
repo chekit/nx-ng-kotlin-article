@@ -1,0 +1,19 @@
+meta {
+  name: GET /api/todos/{id}
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/todos/:id
+  auth: none
+}
+
+params:path {
+  id: {{$randomInt}}
+}
+
+headers {
+  Accept: application/json
+}
+

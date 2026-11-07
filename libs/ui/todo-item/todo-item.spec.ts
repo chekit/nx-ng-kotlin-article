@@ -10,7 +10,7 @@ describe('TodoItem', () => {
   const TEST_TODO = {
     id: 42,
     title: 'Answer the question',
-    description: 'The question of eerything',
+    description: 'The question of everything',
     done: false,
   };
 

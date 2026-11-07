@@ -1,36 +1,40 @@
 package nl.project.todo_list_be.service
 
+import nl.project.todo_list_be.exception.TodoNotFoundException
+import nl.project.todo_list_be.model.CreateTodoDto
 import nl.project.todo_list_be.model.Todo
-import nl.project.todo_list_be.model.TodoDto
+import nl.project.todo_list_be.model.UpdateTodoDto
+import nl.project.todo_list_be.model.toEntity
 import nl.project.todo_list_be.repository.TodoRepository
-import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
-import org.springframework.web.server.ResponseStatusException
+import org.springframework.transaction.annotation.Transactional
 
 @Service
+@Transactional
 class TodoService(val todoRepository: TodoRepository) {
-  fun getTodoList(): MutableList<Todo> = todoRepository.getAll()
-  fun getTodoById(id: Int): Todo? = todoRepository.get(id)
-  fun addTodo(data: TodoDto): Boolean {
-    if (data.title == null) {
-      throw ResponseStatusException(HttpStatus.NOT_ACCEPTABLE, "Wrong data object");
-    }
+  @Transactional(readOnly = true)
+  fun getTodoList(): List<Todo> = todoRepository.findAll()
 
-    return todoRepository.add(data);
+  @Transactional(readOnly = true)
+  fun getTodoById(id: Int): Todo = todoRepository.findById(id)
+    .orElseThrow { TodoNotFoundException(id) }
+
+  fun addTodo(data: CreateTodoDto): Todo = todoRepository.save(data.toEntity())
+
+  fun updateTodoById(id: Int, data: UpdateTodoDto): Todo {
+    val todo = todoRepository.findById(id)
+      .orElseThrow { TodoNotFoundException(id) }
+
+    data.title?.let { todo.title = it }
+    data.description?.let { todo.description = it }
+    data.done?.let { todo.done = it }
+
+    return todoRepository.save(todo)
   }
-  fun updateTodoById(id: Int, data: TodoDto): Todo? {
-    val todo = todoRepository.get(id)
 
-    if (todo != null) {
-      data.title?.let { todo.title = it }
-      data.description?.let { todo.description = it }
-      data.completed?.let { todo.completed = it }
-
-      return todoRepository.update(id, todo);
-    } else {
-      throw ResponseStatusException(HttpStatus.NO_CONTENT, "Todo with id $id does not exist")
-    }
+  fun deleteTodoById(id: Int): Unit {
+    val todo = getTodoById(id)
+    todoRepository.delete(todo)
   }
-  fun deleteTodoById(id: Int): Boolean = todoRepository.delete(id)
 }
 

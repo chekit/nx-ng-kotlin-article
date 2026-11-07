@@ -5,3 +5,6 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   nx: true
+minimumReleaseAgeExclude:
+  - '@analogjs/vite-plugin-angular@2.9.4'
+  - '@analogjs/vitest-angular@2.9.4'

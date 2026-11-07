@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { ToDo } from '@nx-ng-kotlin/core';
-import { Button } from '../button/button';
+import {ChangeDetectionStrategy, Component, output, signal} from '@angular/core';
+import {form, FormField, FormRoot, required} from '@angular/forms/signals';
+import {Button} from '../button/button';
+import {CreateTodoDto} from "../../core/models";
 
 @Component({
   selector: 'cmp-todo-form',
@@ -12,14 +12,14 @@ import { Button } from '../button/button';
 })
 export class TodoForm {
   cancelForm = output();
-  submitForm = output<Omit<ToDo, 'id'>>();
+  submitForm = output<CreateTodoDto>();
 
-  private model = signal<Omit<ToDo, 'id'>>({ title: '', description: '', done: false });
+  private model = signal<CreateTodoDto>({ title: '', description: '', done: false });
   protected todoForm = form(
     this.model,
     ({ title }) => {
       required(title, {
-        message: 'This feald should be filled in',
+        message: 'This field should be filled in',
       });
     },
     {
