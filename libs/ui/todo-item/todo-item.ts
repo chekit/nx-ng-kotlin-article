@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { ToDo } from '@nx-ng-kotlin/core';
+import { api } from '@nx-ng-kotlin/core';
 import { Button } from '../button/button';
 
 @Component({
@@ -10,7 +10,7 @@ import { Button } from '../button/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodoItem {
-  data = input.required<ToDo>();
+  data = input.required<api.Todo>();
   todoId = input(0);
 
   finishTodo = output<boolean>();

@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, EMPTY, Observable } from 'rxjs';
-import { ToDo } from './todo.model';
-import {DataSource} from "../data-source/data-source.token";
+import { Todo, UpdateTodoDto } from '../models';
+import { DataSource } from "../data-source/data-source.token";
 
 @Injectable({
   providedIn: 'root',
@@ -11,9 +11,9 @@ export class TodoService {
   private http = inject(HttpClient);
   private dataSource = inject(DataSource);
 
-  getTodos(): Observable<ToDo[]> {
+  getTodos(): Observable<Todo[]> {
     return this.http
-      .get<ToDo[]>(this.dataSource, {
+      .get<Todo[]>(this.dataSource, {
         responseType: 'json',
       })
       .pipe(
@@ -25,8 +25,8 @@ export class TodoService {
       );
   }
 
-  saveTodo(data: Omit<ToDo, 'id'>): Observable<ToDo> {
-    return this.http.post<ToDo>(this.dataSource, data).pipe(
+  saveTodo(data: UpdateTodoDto): Observable<Todo> {
+    return this.http.post<Todo>(this.dataSource, data).pipe(
       catchError(() => {
         console.log('TMP Post', data);
 
@@ -35,7 +35,7 @@ export class TodoService {
     );
   }
 
-  updateTodo(data: Partial<ToDo>): Observable<'success' | 'failure'> {
+  updateTodo(data: Partial<Todo>): Observable<'success' | 'failure'> {
     const { id, ...body } = data;
     return this.http.patch<'success' | 'failure'>(`${this.dataSource}/${id}`, body).pipe(
       catchError(() => {
