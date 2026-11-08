@@ -1,20 +1,21 @@
-import {ChangeDetectionStrategy, Component, output, signal} from '@angular/core';
-import {form, FormField, FormRoot, required} from '@angular/forms/signals';
-import {Button} from '../button/button';
-import {CreateTodoDto} from "../../core/models";
+import { Component, output, signal } from '@angular/core';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { api } from '@nx-ng-kotlin/core';
+import { Button } from '../button/button';
+
+const DEFAULT_STATE = { title: '', description: '', done: false } satisfies api.CreateTodoDto;
 
 @Component({
   selector: 'cmp-todo-form',
   templateUrl: './todo-form.html',
   styleUrl: './todo-form.scss',
   imports: [FormField, FormRoot, Button],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodoForm {
   cancelForm = output();
-  submitForm = output<CreateTodoDto>();
+  submitForm = output<api.CreateTodoDto>();
 
-  private model = signal<CreateTodoDto>({ title: '', description: '', done: false });
+  private model = signal(DEFAULT_STATE);
   protected todoForm = form(
     this.model,
     ({ title }) => {

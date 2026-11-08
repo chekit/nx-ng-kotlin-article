@@ -6,8 +6,8 @@ export type ClientOptions = {
 
 export type CreateTodoDto = {
   title: string;
-  description?: string | null;
-  done: boolean | null;
+  description?: string;
+  done: boolean;
 };
 
 export type Todo = {

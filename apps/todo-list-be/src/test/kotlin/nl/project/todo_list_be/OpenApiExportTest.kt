@@ -1,5 +1,7 @@
 package nl.project.todo_list_be
 
+import com.fasterxml.jackson.databind.SerializationFeature
+import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
@@ -18,6 +20,8 @@ class OpenApiExportTest {
   @Autowired
   private lateinit var mockMvc: MockMvc
 
+  private val prettyMapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
+
   @Test
   fun `export openapi spec to file`() {
     val result = mockMvc.perform(get("/v3/api-docs"))
@@ -25,6 +29,7 @@ class OpenApiExportTest {
       .andReturn()
 
     val json = result.response.contentAsString
-    File("api/openapi.json").writeText(json)
+    val formatted = prettyMapper.writeValueAsString(prettyMapper.readTree(json))
+    File("api/openapi.json").writeText(formatted)
   }
 }

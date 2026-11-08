@@ -10,13 +10,14 @@ data class CreateTodoDto(
   var title: String,
 
   @field:Size(max = 100, message = "Description can't exceed 100 characters")
-  var description: String? = "",
+  var description: String = "",
 
-  @field:NotNull(message = "Done field should be a boolean value") var done: Boolean? = false
+  @field:NotNull(message = "Done field should be a boolean value")
+  var done: Boolean = false
 )
 
 fun CreateTodoDto.toEntity() = Todo(
   title = this.title,
-  description = this.description ?: "",
-  done = this.done ?: false
+  description = this.description,
+  done = this.done
 )
