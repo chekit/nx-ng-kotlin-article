@@ -66,6 +66,8 @@ This single command executes the dependency chain automatically:
 
 Once the backend is running, Swagger UI is available at: http://localhost:8080/swagger-ui/index.html
 
+---
+
 | Command                                 | Description                                                                  |
 | --------------------------------------- | ---------------------------------------------------------------------------- |
 | pnpm start todo-list                    | Launch Postgres, Spring Boot, and Angular together                           |
@@ -74,5 +76,3 @@ Once the backend is running, Swagger UI is available at: http://localhost:8080/s
 | pnpm nx run todo-list-be:docker:up      | Start the PostgreSQL Docker container                                        |
 | pnpm nx run todo-list-be:docker:down    | Stop and remove the PostgreSQL Docker container                              |
 | pnpm nx show projects                   | List all registered frontend, library, and backend projects in the workspace |
-
-    |
