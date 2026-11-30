@@ -41,7 +41,7 @@
     "export-openapi": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "./mvn test -Dtest=OpenApiExportTest",
+        "command": "mvn test -Dtest=OpenApiExportTest",
         "cwd": "apps/todo-list-be"
       }
     }

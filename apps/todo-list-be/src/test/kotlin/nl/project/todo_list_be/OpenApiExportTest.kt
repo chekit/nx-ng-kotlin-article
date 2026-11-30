@@ -1,5 +1,8 @@
 package nl.project.todo_list_be
 
+import com.fasterxml.jackson.core.util.DefaultIndenter
+import com.fasterxml.jackson.core.util.DefaultPrettyPrinter
+import com.fasterxml.jackson.core.util.Separators
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Test
@@ -20,7 +23,17 @@ class OpenApiExportTest {
   @Autowired
   private lateinit var mockMvc: MockMvc
 
-  private val prettyMapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
+  private val prettyMapper = ObjectMapper().apply {
+    enable(SerializationFeature.INDENT_OUTPUT)
+    setDefaultPrettyPrinter(
+      DefaultPrettyPrinter()
+        .withSeparators(
+          Separators.createDefaultInstance()
+            .withObjectFieldValueSpacing(Separators.Spacing.AFTER)
+        )
+        .withArrayIndenter(DefaultIndenter.SYSTEM_LINEFEED_INSTANCE)
+    )
+  }
 
   @Test
   fun `export openapi spec to file`() {
